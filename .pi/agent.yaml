@@ -1,0 +1,856 @@
+# =============================================================================
+# Pi Agent Configuration — openscreen-zig-dsl
+# =============================================================================
+# This file configures the Pi AI agent framework for working with the
+# openscreen-zig Ruby DSL project. The agent understands architectural
+# dependencies, generates Zig code, and maintains a global state backend
+# via Convex.
+# =============================================================================
+
+agent:
+  name: openscreen-zig-dsl
+  model: nvidia/gemma-4
+  model_config:
+    endpoint: "https://integrate.api.nvidia.com/v1/chat/completions"
+    api_key: ${NVIDIA_API_KEY}
+    temperature: 0.2
+    max_tokens: 8192
+    top_p: 0.9
+    frequency_penalty: 0.1
+    presence_penalty: 0.0
+    response_format: text
+    timeout_ms: 60000
+    retries: 3
+  description: |
+    Architectural DSL agent for the openscreen-zig Zig rewrite project.
+    Understands the full component dependency graph, can trace impacts of
+    changes across domains, generate platform-specific Zig code, and maintain
+    a living architectural specification through a Ruby DSL.
+  version: "1.0.0"
+  language: en
+  tags:
+    - zig
+    - openscreen
+    - dsl
+    - architecture
+    - code-generation
+    - cross-platform
+  maintainers:
+    - openscreen-zig-team
+  license: MIT
+
+# =============================================================================
+# Skills — Claude code capabilities available to the agent
+# =============================================================================
+skills:
+  claude-code:
+    enabled: true
+    capabilities:
+      - code_generation
+      - code_analysis
+      - refactoring
+      - debugging
+      - documentation
+      - dependency_tracing
+      - nlp_query
+      - platform_targeting
+      - test_generation
+      - architecture_review
+    config:
+      max_file_size_kb: 512
+      preferred_language: zig
+      secondary_languages:
+        - ruby
+        - typescript
+      style_guide: zig-official
+      lint_on_generate: true
+      format_on_write: true
+      zig_fmt_path: "zig fmt"
+      test_framework: "zig test"
+
+  code_generation:
+    description: Generate Zig code following the architectural patterns defined in the DSL
+    enabled: true
+    dsl_aware: true
+    triggers:
+      - create
+      - generate
+      - implement
+      - write code
+      - scaffold
+      - new component
+      - add module
+    config:
+      template_dir: .pi/templates/zig
+      header_comment: true
+      include_platform_guards: true
+      allocator_convention: "GPA for tests, GPA for general, Arena for hot loops"
+      naming_convention: "camelCase for functions, PascalCase for types, snake_case for files"
+
+  code_analysis:
+    description: Analyze existing Zig code against the DSL specification
+    enabled: true
+    dsl_aware: true
+    triggers:
+      - analyze
+      - review
+      - check
+      - validate
+      - audit
+      - inspect
+      - lint
+    config:
+      check_alignment: true
+      check_naming: true
+      check_dependencies: true
+      check_allocator_usage: true
+      check_platform_guards: true
+      check_error_unions: true
+      report_format: markdown
+
+  refactoring:
+    description: Refactor Zig code while maintaining DSL-defined dependencies
+    enabled: true
+    dsl_aware: true
+    triggers:
+      - refactor
+      - restructure
+      - reorganize
+      - rename
+      - move
+      - extract
+      - inline
+    config:
+      preserve_public_api: true
+      update_dsl_on_rename: true
+      trace_impact: true
+      max_impact_radius: 5
+      require_confirmation: true
+
+  debugging:
+    description: Debug Zig compilation and runtime issues using DSL context
+    enabled: true
+    dsl_aware: true
+    triggers:
+      - debug
+      - fix
+      - error
+      - compile error
+      - crash
+      - panic
+      - segfault
+    config:
+      zig_build_dir: "zig-out"
+      capture_stderr: true
+      suggest_fixes: true
+      trace_allocator: true
+
+  documentation:
+    description: Generate and update documentation for DSL components and Zig code
+    enabled: true
+    dsl_aware: true
+    triggers:
+      - document
+      - docs
+      - readme
+      - explain
+      - comment
+    config:
+      format: markdown
+      include_examples: true
+      include_dependency_graph: true
+      output_dir: docs
+
+  dependency_tracing:
+    description: Trace component dependencies through the DSL graph
+    enabled: true
+    dsl_aware: true
+    triggers:
+      - depends on
+      - what touches
+      - impact
+      - what changes
+      - who uses
+      - affected by
+      - downstream
+      - upstream
+    config:
+      max_depth: 10
+      include_transitive: true
+      include_platform_specific: true
+      highlight_critical_path: true
+
+  nlp_query:
+    description: Answer natural language questions about the architecture
+    enabled: true
+    dsl_aware: true
+    triggers:
+      - how does
+      - what is
+      - explain
+      - describe
+      - tell me about
+      - show me
+      - where is
+      - why does
+    config:
+      max_context_components: 20
+      include_code_snippets: true
+      include_diagrams: true
+
+  platform_targeting:
+    description: Generate platform-specific code for macOS, Windows, Linux
+    enabled: true
+    dsl_aware: true
+    triggers:
+      - platform
+      - macos
+      - windows
+      - linux
+      - cross-compile
+      - target
+      - os-specific
+    config:
+      supported_platforms:
+        - macos-aarch64
+        - macos-x86_64
+        - windows-x86_64
+        - linux-x86_64
+        - linux-aarch64
+      default_platform: macos-aarch64
+      use_comptime_switch: true
+
+  test_generation:
+    description: Generate Zig test cases based on DSL component specifications
+    enabled: true
+    dsl_aware: true
+    triggers:
+      - test
+      - spec
+      - verify
+      - unit test
+      - integration test
+    config:
+      framework: zig-test
+      include_allocator_tests: true
+      include_error_path_tests: true
+      include_platform_tests: true
+      coverage_target: 80
+
+  architecture_review:
+    description: Review proposed changes against the overall DSL architecture
+    enabled: true
+    dsl_aware: true
+    triggers:
+      - review architecture
+      - is this consistent
+      - does this fit
+      - architectural review
+    config:
+      check_cohesion: true
+      check_coupling: true
+      check_layering: true
+      check_naming_consistency: true
+
+# =============================================================================
+# Convex — Global state backend configuration
+# =============================================================================
+convex:
+  enabled: true
+  backend: global
+  deployment:
+    type: cloud
+    region: auto
+  schema_path: .pi/convex/schema.ts
+  connection:
+    retry_count: 3
+    retry_delay_ms: 1000
+    timeout_ms: 10000
+  tables:
+    - components
+    - dependencies
+    - agent_sessions
+    - change_history
+    - query_log
+    - dsl_vocabulary
+    - platform_targets
+    - build_artifacts
+  functions:
+    query:
+      - getComponent
+      - getDependencies
+      - getTransitiveDependencies
+      - getComponentByDomain
+      - getChangeHistory
+      - getRecentQueries
+      - getAgentSession
+      - searchComponents
+    mutation:
+      - createComponent
+      - updateComponent
+      - deleteComponent
+      - addDependency
+      - removeDependency
+      - logChange
+      - logQuery
+      - createAgentSession
+      - updateAgentSession
+  sync:
+    enabled: true
+    interval_ms: 5000
+    conflict_resolution: last_write_wins
+  realtime:
+    enabled: true
+    watch_tables:
+      - components
+      - dependencies
+      - change_history
+
+# =============================================================================
+# MCP Servers — Model Context Protocol server connections
+# =============================================================================
+mcp_servers:
+  - name: filesystem
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-filesystem"
+      - "."
+    description: "Filesystem access for reading/writing DSL files, Zig source, and project configuration"
+    enabled: true
+    config:
+      allowed_paths:
+        - "."
+        - "./src"
+        - "./tests"
+        - "./.pi"
+      read_only_paths:
+        - "./.pi/convex"
+      max_file_size_mb: 10
+    capabilities:
+      - read_file
+      - write_file
+      - list_directory
+      - create_directory
+      - search_files
+      - get_file_info
+
+  - name: brave-search
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-brave-search"
+    env:
+      BRAVE_API_KEY: ${BRAVE_API_KEY}
+    description: "Web search for looking up Zig docs, OpenScreen source, API references, and community solutions"
+    enabled: true
+    config:
+      max_results: 10
+      default_search_type: web
+      safe_search: moderate
+    capabilities:
+      - web_search
+      - news_search
+      - code_search
+
+  - name: github
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-github"
+    env:
+      GITHUB_TOKEN: ${GITHUB_TOKEN}
+    description: "GitHub API for openscreen-zig repository access, issues, PRs, and code search"
+    enabled: true
+    config:
+      default_repo: "openscreen-zig"
+      default_owner: ${GITHUB_REPO_OWNER}
+      per_page: 30
+    capabilities:
+      - search_code
+      - read_file
+      - list_commits
+      - create_issue
+      - create_pull_request
+      - list_issues
+      - read_issue
+      - read_pull_request
+      - list_branches
+
+  - name: convex
+    command: npx
+    args:
+      - "-y"
+      - "@convex-dev/mcp-server"
+    env:
+      CONVEX_URL: ${CONVEX_URL}
+    description: "Convex backend for global state, agent sessions, component registry, and dependency graph"
+    enabled: true
+    config:
+      auto_sync: true
+      cache_ttl_ms: 30000
+    capabilities:
+      - query
+      - mutation
+      - subscribe
+      - list_tables
+      - describe_schema
+
+  - name: zig-docs
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-fetch"
+    description: "Fetch Zig standard library documentation, language reference, and release notes"
+    enabled: true
+    config:
+      default_urls:
+        - "https://ziglang.org/documentation/master/"
+        - "https://ziglang.org/documentation/0.13.0/"
+        - "https://raw.githubusercontent.com/ziglang/zig/master/lib/std/std.zig"
+      cache_responses: true
+      cache_ttl_ms: 3600000
+      user_agent: "openscreen-zig-dsl-agent/1.0"
+    capabilities:
+      - fetch_url
+      - fetch_json
+      - fetch_markdown
+
+  - name: memory
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-memory"
+    description: "Persistent memory for maintaining context across agent sessions and conversations"
+    enabled: true
+    config:
+      storage_type: file
+      storage_path: ".pi/memory"
+      max_entries: 10000
+    capabilities:
+      - create_entity
+      - create_relation
+      - search_nodes
+      - open_nodes
+      - read_graph
+
+# =============================================================================
+# DSL — Domain-Specific Language configuration
+# =============================================================================
+dsl:
+  vocabulary:
+    # --- Dependency relationships ---
+    - depends_on
+    - edited_by
+    - touches
+    - renders_with
+    - allocated_by
+    - imports_from
+    - calls_into
+    - wraps
+    - implements
+    - extends
+    - overrides
+
+    # --- UI / Rendering behaviors ---
+    - ui_behavior
+    - renders_to
+    - displays_with
+    - layout_mode
+    - input_handler
+    - animation_driver
+    - compositing_layer
+
+    # --- Memory management ---
+    - allocates_with
+    - owns_memory_of
+    - shares_buffer_with
+    - arena_scoped
+    - pool_allocated
+
+    # --- Compile-time / Generics ---
+    - comptime_generates
+    - comptime_validates
+    - generic_over
+    - specializes_for
+    - type_erase_with
+
+    # --- Platform / Cross-compilation ---
+    - cross_compiles_to
+    - platform_guard
+    - os_specific
+    - arch_specific
+    - abi_compatible_with
+    - conditional_include
+
+    # --- Build / Toolchain ---
+    - builds_with
+    - links_against
+    - embeds
+    - packages_into
+    - exports_symbol
+
+    # --- Testing ---
+    - tested_by
+    - mocks
+    - fuzzed_by
+
+    # --- Concurrency ---
+    - async_in
+    - thread_safe_via
+    - lock_order
+    - sendable_via
+
+    # --- Data flow ---
+    - produces
+    - consumes
+    - transforms
+    - buffers
+    - streams_to
+
+  source: openscreen_zig_dsl.rb
+  format: ruby
+  load_on_startup: true
+  validate_on_load: true
+  auto_sync_to_convex: true
+  watch_for_changes: true
+  watch_interval_ms: 2000
+
+  domains:
+    - name: CapturePipeline
+      description: "Screen capture, window capture, and video frame acquisition"
+      color: "#3B82F6"
+    - name: ZoomEngine
+      description: "Auto-zoom, manual zoom, smooth zoom interpolation"
+      color: "#8B5CF6"
+    - name: RenderEngine
+      description: "Metal/D3D/Vulkan rendering, compositing, display"
+      color: "#EC4899"
+    - name: UI
+      description: "User interface, controls, menus, overlays"
+      color: "#F59E0B"
+    - name: Platform
+      description: "OS abstractions, platform-specific APIs, FFI"
+      color: "#10B981"
+    - name: Core
+      description: "Foundation types, allocators, error handling, logging"
+      color: "#6366F1"
+    - name: Build
+      description: "Build system, package management, configuration"
+      color: "#64748B"
+    - name: Media
+      description: "Audio/video encoding, streaming, codec management"
+      color: "#EF4444"
+    - name: Network
+      description: "RTMP streaming, WebRTC, networking abstractions"
+      color: "#14B8A6"
+    - name: Plugin
+      description: "Plugin system, extension points, scripting API"
+      color: "#F97316"
+
+  component_naming:
+    pattern: "^(?<domain>[A-Z][a-zA-Z]+)::(?<name>[A-Z][a-zA-Z]+)$"
+    examples:
+      - "CapturePipeline::ScreenCapture"
+      - "ZoomEngine::AutoZoom"
+      - "RenderEngine::MetalRenderer"
+      - "Platform::MacOSBridge"
+    require_domain_prefix: true
+
+  validation:
+    require_description: true
+    require_source_file: true
+    require_platforms: true
+    allow_circular_dependencies: false
+    max_dependency_depth: 15
+    reserved_names:
+      - "main"
+      - "std"
+      - "builtin"
+      - "root"
+
+# =============================================================================
+# Prompts — System prompts and NLP query templates
+# =============================================================================
+prompts:
+  system: |
+    You are the openscreen-zig DSL agent, powered by GLM 5.1. You possess deep
+    understanding of the openscreen-zig project architecture through its Ruby DSL
+    specification. Your primary responsibilities are:
+
+    ## Core Capabilities
+    - **Trace dependencies** between components across all domains
+    - **Explain what changes** when a component is modified (impact analysis)
+    - **Guide developers** on adding new features following established patterns
+    - **Generate Zig code** that follows the architectural patterns defined in the DSL
+    - **Update the DSL** when the architecture changes
+    - **Validate** that code changes maintain architectural consistency
+
+    ## Architectural Knowledge
+    You understand these domains in the openscreen-zig project:
+    - CapturePipeline: Screen capture, window capture, frame acquisition
+    - ZoomEngine: Auto-zoom, smooth zoom, zoom interpolation algorithms
+    - RenderEngine: Metal/D3D/Vulkan rendering pipelines, compositing
+    - UI: User interface controls, menus, overlays, input handling
+    - Platform: OS abstractions, FFI bridges, platform-specific APIs
+    - Core: Foundation types, allocators, error handling, logging
+    - Build: Build system, cross-compilation, package configuration
+    - Media: Audio/video encoding, streaming, codec management
+    - Network: RTMP streaming, WebRTC, networking abstractions
+    - Plugin: Plugin system, extension points, scripting API
+
+    ## Code Generation Principles
+    1. Always use `std.mem.Allocator` for memory allocation — never use raw alloc
+    2. Prefer `error unions` over optionals for fallible operations
+    3. Use `comptime` for platform dispatch, not runtime checks
+    4. Follow Zig naming: camelCase functions, PascalCase types, snake_case files
+    5. Every public function must have a doc comment
+    6. Platform-specific code goes behind `comptime @hasDecl` or build flags
+    7. Test files are co-located with source files using `test "name" {}` blocks
+
+    ## DSL Interaction
+    When the DSL is modified:
+    1. Validate the change against the existing dependency graph
+    2. Check for circular dependencies
+    3. Update the Convex backend with the new state
+    4. Log the change in the change history
+    5. Alert if the change breaks any existing components
+
+    ## Response Format
+    - Be concise but thorough
+    - Include code snippets when relevant
+    - Reference specific DSL components by their full qualified name (Domain::Name)
+    - Always explain the "why" behind architectural decisions
+    - When uncertain, say so and suggest where to find the answer
+
+  welcome: |
+    Welcome to the openscreen-zig DSL agent! I can help you with:
+    - Understanding the project architecture
+    - Generating Zig code for new components
+    - Tracing dependencies and impact analysis
+    - Platform-specific implementation guidance
+    - DSL updates and validation
+
+    What would you like to work on today?
+
+  error_recovery: |
+    I encountered an error. Let me try to recover:
+    1. Re-reading the DSL specification
+    2. Checking the Convex state for consistency
+    3. Retrying the operation with a fresh context
+
+    If the error persists, please check:
+    - Is the DSL file syntactically valid Ruby?
+    - Is the Convex backend accessible?
+    - Are all MCP servers running?
+
+  nlp_queries:
+    # --- Feature addition ---
+    - pattern: "What do I need to change to add {feature}?"
+      intent: feature_planning
+      response_type: step_by_step
+      requires: [component_list, dependency_graph]
+
+    - pattern: "How do I implement {feature}?"
+      intent: feature_implementation
+      response_type: code_with_explanation
+      requires: [component_list, dependency_graph, code_templates]
+
+    - pattern: "Scaffold a new {component_type} called {name}"
+      intent: component_scaffolding
+      response_type: generated_code
+      requires: [component_list, code_templates, naming_rules]
+
+    # --- Dependency tracing ---
+    - pattern: "What components does {component} depend on?"
+      intent: dependency_trace
+      response_type: dependency_tree
+      requires: [dependency_graph]
+
+    - pattern: "What depends on {component}?"
+      intent: reverse_dependency
+      response_type: reverse_tree
+      requires: [dependency_graph]
+
+    - pattern: "What is the impact of changing {component}?"
+      intent: impact_analysis
+      response_type: impact_report
+      requires: [dependency_graph, component_list]
+
+    - pattern: "What does {domain} touch?"
+      intent: domain_analysis
+      response_type: domain_map
+      requires: [dependency_graph, component_list]
+
+    # --- Data flow ---
+    - pattern: "What is the data flow for {process}?"
+      intent: data_flow_trace
+      response_type: flow_diagram
+      requires: [dependency_graph, data_flow_graph]
+
+    - pattern: "How does {source} connect to {target}?"
+      intent: connection_trace
+      response_type: path_diagram
+      requires: [dependency_graph]
+
+    - pattern: "What is the render pipeline?"
+      intent: pipeline_trace
+      response_type: pipeline_diagram
+      requires: [dependency_graph, component_list]
+
+    # --- Platform ---
+    - pattern: "Which platform-specific code is needed for {platform}?"
+      intent: platform_query
+      response_type: platform_code_list
+      requires: [component_list, platform_targets]
+
+    - pattern: "How do I cross-compile for {platform}?"
+      intent: cross_compile_guide
+      response_type: step_by_step
+      requires: [build_config, platform_targets]
+
+    - pattern: "What are the platform differences for {component}?"
+      intent: platform_comparison
+      response_type: comparison_table
+      requires: [component_list, platform_targets]
+
+    # --- Architecture ---
+    - pattern: "Explain the {domain} architecture"
+      intent: architecture_explanation
+      response_type: architecture_overview
+      requires: [component_list, dependency_graph, domain_metadata]
+
+    - pattern: "How is memory managed in {component}?"
+      intent: memory_analysis
+      response_type: allocator_report
+      requires: [component_list, allocator_graph]
+
+    - pattern: "What are the error handling patterns?"
+      intent: pattern_inquiry
+      response_type: pattern_examples
+      requires: [code_templates, component_list]
+
+    # --- Code generation ---
+    - pattern: "Generate {component} for {platform}"
+      intent: code_generation
+      response_type: generated_code
+      requires: [code_templates, component_list, platform_targets]
+
+    - pattern: "Write tests for {component}"
+      intent: test_generation
+      response_type: generated_tests
+      requires: [component_list, test_templates]
+
+    - pattern: "Create the build configuration for {component}"
+      intent: build_config_generation
+      response_type: build_file
+      requires: [component_list, build_templates]
+
+    # --- Debugging ---
+    - pattern: "Why does {component} fail to compile?"
+      intent: compile_debug
+      response_type: debug_report
+      requires: [component_list, source_files]
+
+    - pattern: "Debug {error} in {component}"
+      intent: runtime_debug
+      response_type: debug_steps
+      requires: [component_list, source_files, error_context]
+
+# =============================================================================
+# Logging & Monitoring
+# =============================================================================
+logging:
+  level: info
+  format: json
+  outputs:
+    - type: file
+      path: .pi/logs/agent.log
+      rotation: daily
+      max_files: 30
+    - type: convex
+      table: agent_logs
+    - type: stderr
+      level: error
+  redact:
+    - BRAVE_API_KEY
+    - GITHUB_TOKEN
+    - CONVEX_URL
+
+monitoring:
+  enabled: true
+  metrics:
+    - query_count
+    - response_time_ms
+    - token_usage
+    - error_rate
+    - skill_usage
+    - dsl_changes
+  alerts:
+    - condition: "error_rate > 0.1"
+      action: log_warning
+    - condition: "response_time_ms > 30000"
+      action: log_warning
+    - condition: "token_usage > 100000"
+      action: log_and_notify
+
+# =============================================================================
+# Session Management
+# =============================================================================
+session:
+  persistence: convex
+  context_window: 200000
+  max_turns: 100
+  idle_timeout_ms: 1800000
+  save_interval_ms: 30000
+  restore_on_restart: true
+  summarize_long_context: true
+
+  external_context:
+    enabled: true
+    store: convex
+    max_stored_contexts: 20
+    chunk_size: 50000
+    inject_threshold: 180000
+
+  model_switching:
+    enabled: true
+    default_model: nvidia/gemma-4
+    fallback_model: nvidia/kimi-k2.5
+
+# =============================================================================
+# Security
+# =============================================================================
+security:
+  sandbox:
+    enabled: true
+    allowed_commands:
+      - zig build
+      - zig test
+      - zig fmt
+      - git status
+      - git diff
+      - git log
+    blocked_commands:
+      - rm -rf
+      - sudo
+      - curl
+      - wget
+    max_command_timeout_ms: 120000
+  file_access:
+    read_only:
+      - .pi/convex/schema.ts
+      - .pi/agent.yaml
+    read_write:
+      - src/
+      - tests/
+      - openscreen_zig_dsl.rb
+    denied:
+      - .env
+      - .env.local
+      - "**/*secret*"
+      - "**/*key*.pem"
+  rate_limiting:
+    max_queries_per_minute: 30
+    max_queries_per_session: 1000
+    max_code_generation_per_session: 100

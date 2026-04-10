@@ -1,0 +1,255 @@
+{
+  "version": "1.0.0",
+  "description": "Claude code skills available to the openscreen-zig-dsl Pi agent",
+  "updated_at": "2025-01-01T00:00:00Z",
+
+  "skills": {
+    "code_generation": {
+      "description": "Generate Zig code following the architectural patterns defined in the Ruby DSL specification. Produces idiomatic Zig with correct allocator usage, error unions, and comptime patterns.",
+      "triggers": ["create", "generate", "implement", "write code", "scaffold", "new component", "add module"],
+      "dsl_aware": true,
+      "capabilities": {
+        "zig_structs": "Generate Zig structs with correct field types, alignment, and padding",
+        "zig_enums": "Generate Zig enums and tagged unions matching DSL domain types",
+        "zig_error_sets": "Generate Zig error sets following project conventions",
+        "zig_comptime": "Generate comptime-evaluated code for platform dispatch and generics",
+        "zig_allocators": "Generate code with explicit allocator parameters (ArenaAllocator, GeneralPurpose, FixedBuffer)",
+        "zig_tests": "Generate Zig unit tests following project test conventions",
+        "zig_build": "Generate build.zy and build.zig.zon entries for new modules"
+      },
+      "output_formats": ["zig", "ruby"],
+      "examples": [
+        "Generate the Zig struct for ScreenCapture in the CapturePipeline domain",
+        "Create a new ZoomEngine component with platform-specific code for macOS and Linux",
+        "Implement the rendering backend for the DirectX path"
+      ]
+    },
+
+    "code_analysis": {
+      "description": "Analyze existing Zig code against the DSL specification. Validates architectural compliance, checks dependency integrity, identifies orphaned components, and flags violations of project conventions.",
+      "triggers": ["analyze", "review", "check", "validate", "audit", "inspect", "lint"],
+      "dsl_aware": true,
+      "capabilities": {
+        "architectural_compliance": "Verify that code matches DSL-defined component boundaries and responsibilities",
+        "dependency_integrity": "Check that all depends_on relationships are satisfied in actual code",
+        "platform_coverage": "Verify that all platforms declared in DSL have corresponding Zig implementations",
+        "allocator_audit": "Ensure allocator usage follows project patterns (no hidden allocations, proper cleanup)",
+        "naming_conventions": "Check that file names, struct names, and function names follow project conventions",
+        "dead_code_detection": "Identify Zig code not tracked in the DSL and DSL entries without corresponding code"
+      },
+      "output_formats": ["text", "json", "markdown"],
+      "examples": [
+        "Analyze the CapturePipeline domain for architectural compliance",
+        "Validate that all platform-specific code paths are complete",
+        "Audit allocator usage across the entire project"
+      ]
+    },
+
+    "refactoring": {
+      "description": "Refactor Zig code while maintaining DSL-defined dependencies and architectural boundaries. Ensures that structural changes are reflected back into the DSL specification and dependency graph.",
+      "triggers": ["refactor", "restructure", "reorganize", "move", "rename", "split", "merge"],
+      "dsl_aware": true,
+      "capabilities": {
+        "safe_rename": "Rename a component across all files, DSL entries, and dependency references",
+        "module_split": "Split a monolithic component into smaller sub-components with proper dependency wiring",
+        "module_merge": "Merge related components while preserving external dependency interfaces",
+        "interface_extraction": "Extract common interfaces into shared modules using Zig comptime generics",
+        "platform_extraction": "Separate platform-specific code into dedicated +native modules",
+        "dsl_sync": "Automatically update the Ruby DSL to reflect structural changes"
+      },
+      "output_formats": ["zig", "ruby", "diff"],
+      "safety_guards": [
+        "Always verify dependency graph integrity after refactoring",
+        "Preserve public API surfaces unless explicitly asked to break them",
+        "Update all cross-references in the DSL",
+        "Log changes to Convex change_history table"
+      ],
+      "examples": [
+        "Refactor the ZoomEngine to separate computation from rendering",
+        "Move shared buffer utilities into a common module",
+        "Rename ScreenCapture to FrameGrabber across the entire project"
+      ]
+    },
+
+    "dependency_tracing": {
+      "description": "Trace component dependencies through the DSL dependency graph. Supports forward tracing (what depends on X), reverse tracing (what does X depend on), impact analysis (what changes when X is modified), and transitive closure computation.",
+      "triggers": ["depends on", "what touches", "impact", "what changes", "trace", "affects", "used by", "references"],
+      "dsl_aware": true,
+      "capabilities": {
+        "forward_trace": "Find all components that depend on a given component (who uses X?)",
+        "reverse_trace": "Find all dependencies of a given component (what does X need?)",
+        "impact_analysis": "Determine the full blast radius of modifying a component",
+        "transitive_dependencies": "Compute the full transitive closure of dependencies",
+        "circular_detection": "Detect circular dependencies in the DSL graph",
+        "layer_violation": "Find dependencies that violate architectural layering rules",
+        "platform_dependency_map": "Show how dependencies differ across platforms"
+      },
+      "output_formats": ["text", "json", "dot", "mermaid"],
+      "graph_output": {
+        "formats": ["dot", "mermaid", "ascii"],
+        "default": "mermaid"
+      },
+      "examples": [
+        "What components depend on the FrameBuffer allocator?",
+        "Trace the full impact of changing the CapturePipeline interface",
+        "Show me the dependency graph for the ZoomEngine domain",
+        "Are there any circular dependencies in the project?"
+      ]
+    },
+
+    "nlp_query": {
+      "description": "Answer natural language questions about the architecture using the DSL as a structured knowledge base. Understands domain-specific terminology, component relationships, data flows, and platform-specific behaviors.",
+      "triggers": ["how does", "what is", "explain", "describe", "tell me about", "show me", "where is", "why does"],
+      "dsl_aware": true,
+      "capabilities": {
+        "architecture_overview": "Provide a high-level overview of the entire system or a specific domain",
+        "data_flow": "Explain how data flows through a pipeline or process",
+        "component_explanation": "Explain what a specific component does and how it fits into the architecture",
+        "pattern_explanation": "Explain architectural patterns used in the project (allocators, comptime, etc.)",
+        "platform_differences": "Explain how a component behaves differently across platforms",
+        "design_rationale": "Explain why certain architectural decisions were made (if documented in DSL)"
+      },
+      "output_formats": ["text", "markdown"],
+      "supported_query_patterns": [
+        "What do I need to change to add {feature}?",
+        "What components does {component} depend on?",
+        "What is the data flow for {process}?",
+        "Which platform-specific code is needed for {platform}?",
+        "How does {component} interact with {other_component}?",
+        "What is the responsibility of {domain}?",
+        "Where is {concept} implemented?",
+        "Why does {component} use {pattern}?"
+      ],
+      "examples": [
+        "How does the CapturePipeline capture a frame on macOS?",
+        "What is the relationship between ZoomEngine and the rendering backend?",
+        "Explain the data flow from screen capture to display",
+        "What do I need to change to add Wayland support?"
+      ]
+    },
+
+    "platform_targeting": {
+      "description": "Generate and manage platform-specific code for macOS, Windows, and Linux. Understands the cross_compiles_to DSL directive and generates appropriate +native modules, build configuration, and platform dispatch code.",
+      "triggers": ["platform", "macos", "windows", "linux", "cross-compile", "native", "os-specific", "wayland", "x11", "metal", "directx", "vulkan"],
+      "dsl_aware": true,
+      "capabilities": {
+        "platform_stub": "Generate stub implementations for a new platform target",
+        "platform_dispatch": "Generate comptime platform switch blocks using Zig's built-in OS detection",
+        "native_binding": "Generate +native Zig modules that wrap platform-specific APIs",
+        "build_config": "Generate build.zig conditional compilation blocks for platform targets",
+        "api_bridge": "Generate cImport and @cInclude bindings for native C APIs (CoreGraphics, DXGI, X11)",
+        "platform_test": "Generate platform-conditional test blocks"
+      },
+      "supported_platforms": {
+        "macos": {
+          "apis": ["CoreGraphics", "CoreFoundation", "Metal", "IOKit", "AVFoundation"],
+          "file_pattern": "+native/macos_*.zig"
+        },
+        "windows": {
+          "apis": ["Win32", "DXGI", "Direct3D", "DirectX", "User32", "GDI"],
+          "file_pattern": "+native/windows_*.zig"
+        },
+        "linux": {
+          "apis": ["X11", "Wayland", "DRM", "KMS", "GBM", "EGL", "Vulkan"],
+          "file_pattern": "+native/linux_*.zig"
+        }
+      },
+      "output_formats": ["zig", "zon"],
+      "examples": [
+        "Generate the macOS native capture module using CoreGraphics",
+        "Add Wayland support to the CapturePipeline",
+        "Create platform dispatch for the rendering backend"
+      ]
+    },
+
+    "dsl_management": {
+      "description": "Create, update, and maintain the Ruby DSL specification itself. Supports adding new domains, components, relationships, and vocabulary terms. Ensures DSL consistency and validates syntax.",
+      "triggers": ["update dsl", "add to dsl", "new domain", "new relationship", "dsl syntax", "register component"],
+      "dsl_aware": true,
+      "capabilities": {
+        "domain_creation": "Create a new top-level domain in the DSL with proper structure",
+        "component_registration": "Register a new component in an existing domain",
+        "relationship_creation": "Add new dependency relationships between components",
+        "vocabulary_extension": "Add new DSL vocabulary terms and their semantics",
+        "syntax_validation": "Validate Ruby DSL syntax and structural correctness",
+        "migration": "Migrate DSL entries when components are renamed or restructured"
+      },
+      "output_formats": ["ruby"],
+      "examples": [
+        "Register a new AudioCapture component in the CapturePipeline domain",
+        "Add a new depends_on relationship between ZoomEngine and FrameBuffer",
+        "Create a new RenderingDomain with Metal and Vulkan backends"
+      ]
+    },
+
+    "testing": {
+      "description": "Generate and manage Zig test suites for DSL-tracked components. Understands component boundaries to generate integration tests that respect dependency boundaries and platform-specific test paths.",
+      "triggers": ["test", "spec", "verify", "unit test", "integration test", "coverage"],
+      "dsl_aware": true,
+      "capabilities": {
+        "unit_tests": "Generate Zig unit tests for a specific component",
+        "integration_tests": "Generate integration tests spanning multiple components",
+        "mock_generation": "Generate mock implementations of dependencies for isolated testing",
+        "platform_tests": "Generate platform-conditional test blocks",
+        "property_tests": "Generate property-based tests using random input generators",
+        "test_runner": "Generate or update the test runner configuration in build.zig"
+      },
+      "output_formats": ["zig"],
+      "examples": [
+        "Generate unit tests for the ZoomEngine component",
+        "Create integration tests for the full CapturePipeline",
+        "Add platform-specific tests for the macOS screen capture"
+      ]
+    },
+
+    "documentation": {
+      "description": "Generate documentation for components, domains, and the overall architecture. Produces Zig doc comments, markdown documentation, architecture diagrams, and API references from the DSL specification.",
+      "triggers": ["document", "docs", "readme", "comment", "describe", "api reference", "architecture doc"],
+      "dsl_aware": true,
+      "capabilities": {
+        "zig_docs": "Generate Zig doc comments (///) for structs, functions, and constants",
+        "component_docs": "Generate markdown documentation for a specific component",
+        "domain_docs": "Generate markdown documentation for an entire domain",
+        "architecture_docs": "Generate high-level architecture documentation with diagrams",
+        "api_reference": "Generate API reference documentation from Zig signatures",
+        "changelog": "Generate changelog entries from Convex change_history"
+      },
+      "output_formats": ["zig", "markdown", "mermaid"],
+      "examples": [
+        "Document the ZoomEngine component API",
+        "Generate architecture documentation for the CapturePipeline domain",
+        "Create an API reference for all public functions in the rendering backend"
+      ]
+    },
+
+    "debugging": {
+      "description": "Assist with debugging Zig compilation errors, runtime issues, and architectural problems. Can trace issues through the dependency graph and suggest fixes that maintain DSL integrity.",
+      "triggers": ["debug", "error", "fix", "broken", "crash", "compile error", "runtime error", "segfault"],
+      "dsl_aware": true,
+      "capabilities": {
+        "compile_error_analysis": "Analyze Zig compilation errors and suggest fixes",
+        "dependency_debug": "Debug missing or circular dependency issues",
+        "allocator_debug": "Debug memory allocation issues (leaks, double-free, use-after-free)",
+        "platform_debug": "Debug platform-specific compilation or runtime issues",
+        "build_debug": "Debug build.zig configuration issues",
+        "dsl_debug": "Debug DSL syntax or semantic errors"
+      },
+      "output_formats": ["text", "zig", "diff"],
+      "examples": [
+        "Debug the compile error in the ZoomEngine module",
+        "Fix the circular dependency between FrameBuffer and CapturePipeline",
+        "Debug a memory leak in the screen capture path"
+      ]
+    }
+  },
+
+  "global_settings": {
+    "default_dsl_source": "openscreen_zig_dsl.rb",
+    "default_format": "ruby",
+    "log_all_actions_to_convex": true,
+    "require_confirmation_for_destructive_operations": true,
+    "destructive_operations": ["delete_component", "remove_dependency", "delete_domain"],
+    "max_context_components": 50,
+    "auto_update_dependency_graph": true
+  }
+}

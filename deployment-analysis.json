@@ -1,0 +1,15 @@
+{
+  "total_components": 55,
+  "total_domains": 12,
+  "platform_targets": [
+    "aarch64_ios",
+    "aarch64_ios_sim",
+    "aarch64_macos",
+    "x86_64_linux",
+    "x86_64_macos",
+    "x86_64_windows"
+  ],
+  "cloud_ready": true,
+  "nlp_queries_enabled": true,
+  "deployment_strategy": "roblox_cdn"
+}

@@ -1,0 +1,279 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schema/mcp-config/v1",
+  "version": "1.0.0",
+  "description": "MCP server configuration for the openscreen-zig DSL Pi agent",
+  "project": "rb-openscreen-zig-dsl",
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."],
+      "description": "Filesystem access for reading/writing DSL files, Zig source, and configuration",
+      "capabilities": {
+        "read": true,
+        "write": true,
+        "listDirectory": true,
+        "search": true
+      },
+      "allowedPaths": [
+        ".",
+        "./openscreen_zig_dsl.rb",
+        "./src",
+        "./tests",
+        "./docs",
+        "./zig-cache",
+        "./.pi"
+      ],
+      "restrictions": {
+        "denyPatterns": [
+          ".git/**",
+          "node_modules/**",
+          "zig-out/**"
+        ]
+      },
+      "priority": 1,
+      "alwaysOn": true
+    },
+
+    "brave-search": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-brave-search"],
+      "env": {
+        "BRAVE_API_KEY": "${BRAVE_API_KEY}"
+      },
+      "description": "Web search for looking up Zig documentation, OpenScreen source references, API docs, and best practices",
+      "capabilities": {
+        "webSearch": true,
+        "newsSearch": true
+      },
+      "defaultQueryContext": {
+        "sites": [
+          "ziglang.org",
+          "github.com",
+          "stackoverflow.com"
+        ],
+        "freshness": "month"
+      },
+      "priority": 2,
+      "alwaysOn": true,
+      "required": false
+    },
+
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+      },
+      "description": "GitHub API for openscreen-zig repository access, issues, pull requests, and code search",
+      "capabilities": {
+        "repos": true,
+        "issues": true,
+        "pullRequests": true,
+        "codeSearch": true,
+        "commitHistory": true,
+        "branchManagement": true
+      },
+      "defaultContext": {
+        "owner": "${GITHUB_OWNER:-openscreen}",
+        "repo": "${GITHUB_REPO:-openscreen-zig}",
+        "defaultBranch": "main"
+      },
+      "priority": 3,
+      "alwaysOn": true,
+      "required": false
+    },
+
+    "convex": {
+      "command": "npx",
+      "args": ["-y", "@convex-dev/mcp-server"],
+      "env": {
+        "CONVEX_URL": "${CONVEX_URL}",
+        "CONVEX_API_KEY": "${CONVEX_API_KEY:-}"
+      },
+      "description": "Convex backend for global state, agent sessions, component registry, dependency graphs, and change history",
+      "capabilities": {
+        "queries": true,
+        "mutations": true,
+        "subscriptions": false,
+        "schema": true,
+        "functionGeneration": true
+      },
+      "tables": {
+        "writable": [
+          "components",
+          "dependencies",
+          "agentSessions",
+          "changeHistory",
+          "queryLog",
+          "dslSnapshots",
+          "platformTargets"
+        ],
+        "readable": [
+          "components",
+          "dependencies",
+          "agentSessions",
+          "changeHistory",
+          "queryLog",
+          "dslSnapshots",
+          "platformTargets",
+          "architecturalDecisions"
+        ]
+      },
+      "functions": {
+        "queries": [
+          "components:getByName",
+          "components:getByDomain",
+          "components:listAll",
+          "dependencies:traceFrom",
+          "dependencies:traceTo",
+          "dependencies:getGraph",
+          "changeHistory:getRecent",
+          "changeHistory:getByComponent",
+          "queryLog:getRecent",
+          "agentSessions:getActive"
+        ],
+        "mutations": [
+          "components:upsert",
+          "components:remove",
+          "dependencies:create",
+          "dependencies:remove",
+          "changeHistory:record",
+          "queryLog:record",
+          "agentSessions:create",
+          "agentSessions:updateActivity",
+          "agentSessions:end",
+          "dslSnapshots:create",
+          "platformTargets:upsert"
+        ]
+      },
+      "priority": 1,
+      "alwaysOn": true,
+      "required": true
+    },
+
+    "zig-docs": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-fetch"],
+      "description": "Fetch Zig standard library documentation, language reference, and release notes",
+      "capabilities": {
+        "fetch": true,
+        "parseHtml": true
+      },
+      "defaultUrls": [
+        "https://ziglang.org/documentation/master/",
+        "https://ziglang.org/documentation/0.13.0/",
+        "https://pkg.ziglang.org/"
+      ],
+      "cacheConfig": {
+        "ttlSeconds": 3600,
+        "maxEntries": 100
+      },
+      "priority": 4,
+      "alwaysOn": false,
+      "required": false
+    },
+
+    "sqlite-local": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sqlite", "./.pi/local.db"],
+      "description": "Local SQLite database for offline caching of DSL state, component analysis results, and query history",
+      "capabilities": {
+        "readQuery": true,
+        "writeQuery": true,
+        "createTable": true,
+        "schema": true
+      },
+      "tables": {
+        "managed": [
+          "cached_components",
+          "cached_dependencies",
+          "query_cache",
+          "offline_change_buffer"
+        ]
+      },
+      "priority": 5,
+      "alwaysOn": false,
+      "required": false
+    },
+
+    "memory": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"],
+      "description": "Persistent memory for storing agent context across sessions, learned patterns, and architectural knowledge",
+      "capabilities": {
+        "createEntities": true,
+        "createRelations": true,
+        "searchNodes": true,
+        "openNodes": true,
+        "deleteEntities": true
+      },
+      "knowledgeBase": {
+        "categories": [
+          "architectural_patterns",
+          "zig_idioms",
+          "dsl_vocabulary",
+          "platform_quirks",
+          "learned_preferences",
+          "common_errors",
+          "best_practices"
+        ]
+      },
+      "priority": 6,
+      "alwaysOn": true,
+      "required": false
+    },
+
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "description": "Structured reasoning for complex architectural decisions, dependency analysis, and multi-step code generation",
+      "capabilities": {
+        "stepByStep": true,
+        "branching": true,
+        "revision": true
+      },
+      "priority": 7,
+      "alwaysOn": true,
+      "required": false
+    }
+  },
+
+  "routing": {
+    "defaultTimeoutMs": 30000,
+    "maxConcurrentServers": 5,
+    "retryPolicy": {
+      "maxRetries": 3,
+      "backoffMs": 1000,
+      "backoffMultiplier": 2
+    },
+    "fallbackBehavior": {
+      "convex_unavailable": "sqlite-local",
+      "brave-search_unavailable": "cache_only",
+      "github_unavailable": "local_git"
+    }
+  },
+
+  "security": {
+    "allowedCommands": ["npx", "node"],
+    "denyCommands": ["rm", "sudo", "chmod", "curl", "wget"],
+    "envVarValidation": {
+      "required": ["CONVEX_URL"],
+      "optional": ["BRAVE_API_KEY", "GITHUB_TOKEN", "CONVEX_API_KEY", "GITHUB_OWNER", "GITHUB_REPO"],
+      "maskInLogs": true
+    },
+    "auditLogging": true,
+    "rateLimiting": {
+      "brave-search": { "maxRequestsPerMinute": 10 },
+      "github": { "maxRequestsPerMinute": 30 },
+      "convex": { "maxRequestsPerMinute": 100 },
+      "zig-docs": { "maxRequestsPerMinute": 20 }
+    }
+  },
+
+  "logging": {
+    "level": "${MCP_LOG_LEVEL:-info}",
+    "format": "json",
+    "destination": "${MCP_LOG_DESTINATION:-stderr}",
+    "redactSensitiveFields": ["apiKey", "token", "secret", "password"]
+  }
+}
